@@ -95,3 +95,14 @@ For answers to common questions about this code of conduct, see the FAQ at [http
 [FAQ]: https://www.contributor-covenant.org/faq
 [translations]: https://www.contributor-covenant.org/translations
 
+<br>
+
+<p align="center">
+  <img src="docs/media/footer.svg" alt="Duoview: your phone, now a second screen" width="100%">
+</p>
+
+<p align="center">
+  <a href="README.md">Back to Duoview</a> ·
+  <a href="https://github.com/gl1tch496/duoview/issues">Report a problem</a> ·
+  <a href="LICENSE">MIT License</a>
+</p>

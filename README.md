@@ -173,3 +173,15 @@ Duoview is free to use, change and share under the [MIT License](LICENSE). Some 
 - **Technology icons** above are from [Simple Icons](https://simpleicons.org) (CC0), recolored. The logos belong to their owners.
 
 The pictures show the real interface with example content. The phones and the laptop are drawn mockups. iPhone is a trademark of Apple Inc., and Android is a trademark of Google LLC. Duoview is not connected to either company.
+
+<br>
+
+<p align="center">
+  <img src="docs/media/footer.svg" alt="Duoview: your phone, now a second screen" width="100%">
+</p>
+
+<p align="center">
+  <a href="#top">Back to top</a> ·
+  <a href="https://github.com/gl1tch496/duoview/issues">Report a problem</a> ·
+  <a href="LICENSE">MIT License</a>
+</p>

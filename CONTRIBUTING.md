@@ -47,3 +47,15 @@ If you change capture or encoding, also run `cargo test -- --ignored`. It uses y
 - **Permissions:** every new Tauri command must be listed in `src-tauri/build.rs` and allowed in `src-tauri/capabilities/`.
 - **Offline:** the app must work without internet access. Do not load anything from a CDN.
 - **Dependencies:** ask in an issue before adding one.
+
+<br>
+
+<p align="center">
+  <img src="docs/media/footer.svg" alt="Duoview: your phone, now a second screen" width="100%">
+</p>
+
+<p align="center">
+  <a href="README.md">Back to Duoview</a> ·
+  <a href="https://github.com/gl1tch496/duoview/issues">Report a problem</a> ·
+  <a href="LICENSE">MIT License</a>
+</p>

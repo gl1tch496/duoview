@@ -21,3 +21,15 @@ Each step is tested on both iPhone and Android before it counts as done.
 4. **Control.** Works for touch, a trackpad, typing, shortcuts, media keys and locking. It still has to be tried on real phones.
 5. **Languages.** English and Arabic work. More can be added in `src/i18n/`.
 6. **USB.** Not started. Offer a cable as an alternative to Wi-Fi.
+
+<br>
+
+<p align="center">
+  <img src="../docs/media/footer.svg" alt="Duoview: your phone, now a second screen" width="100%">
+</p>
+
+<p align="center">
+  <a href="../README.md">Back to Duoview</a> ·
+  <a href="https://github.com/gl1tch496/duoview/issues">Report a problem</a> ·
+  <a href="../LICENSE">MIT License</a>
+</p>

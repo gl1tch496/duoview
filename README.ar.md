@@ -99,3 +99,15 @@ pnpm tauri dev
 تعرض الصور الواجهة الحقيقية مع محتوى تجريبي، أما الهواتف والحاسوب فهي رسوم توضيحية. iPhone علامة تجارية لشركة Apple، وAndroid علامة تجارية لشركة Google. لا علاقة لـ Duoview بأي من الشركتين.
 
 </div>
+
+<br>
+
+<p align="center">
+  <img src="docs/media/footer-ar.svg" alt="Duoview: هاتفك أصبح شاشة ثانية" width="100%">
+</p>
+
+<p align="center">
+  <a href="#top">العودة إلى الأعلى</a> ·
+  <a href="https://github.com/gl1tch496/duoview/issues">الإبلاغ عن مشكلة</a> ·
+  <a href="LICENSE">رخصة MIT</a>
+</p>

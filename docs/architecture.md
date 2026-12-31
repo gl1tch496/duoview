@@ -72,3 +72,15 @@ The interface calls Rust through `src/lib/tauri.ts`. Tauri blocks every command 
 | --- | --- |
 | `src/types/app.ts` | `commands/app.rs`, `display/mod.rs`, `error.rs` and `settings.rs` |
 | `src/types/device.ts` | `devices/` and `state.rs` |
+
+<br>
+
+<p align="center">
+  <img src="../docs/media/footer.svg" alt="Duoview: your phone, now a second screen" width="100%">
+</p>
+
+<p align="center">
+  <a href="../README.md">Back to Duoview</a> ·
+  <a href="https://github.com/gl1tch496/duoview/issues">Report a problem</a> ·
+  <a href="../LICENSE">MIT License</a>
+</p>

@@ -34,3 +34,15 @@ So far it has only run on Windows 11. Windows 10 needs version 1903 or newer, an
 | Android | Testing | Later | Later |
 
 So far both have only been tested by emulating them in desktop Chrome. Real phones come next.
+
+<br>
+
+<p align="center">
+  <img src="../docs/media/footer.svg" alt="Duoview: your phone, now a second screen" width="100%">
+</p>
+
+<p align="center">
+  <a href="../README.md">Back to Duoview</a> ·
+  <a href="https://github.com/gl1tch496/duoview/issues">Report a problem</a> ·
+  <a href="../LICENSE">MIT License</a>
+</p>

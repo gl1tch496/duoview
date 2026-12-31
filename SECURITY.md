@@ -29,3 +29,15 @@ Duoview is in early development and has no released version. Only the latest cod
 Please do not open a public issue. Use **Report a vulnerability** in the **Security** tab of the GitHub repository, which sends a private report to the maintainers.
 
 Include what you found, how to reproduce it and what an attacker could do with it.
+
+<br>
+
+<p align="center">
+  <img src="docs/media/footer.svg" alt="Duoview: your phone, now a second screen" width="100%">
+</p>
+
+<p align="center">
+  <a href="README.md">Back to Duoview</a> ·
+  <a href="https://github.com/gl1tch496/duoview/issues">Report a problem</a> ·
+  <a href="LICENSE">MIT License</a>
+</p>

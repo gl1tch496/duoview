@@ -27,3 +27,15 @@ It is plain HTML, CSS and JavaScript with no build step. The desktop app include
 `controls.js` adds the **Control** panel, with a trackpad, a keyboard, shortcuts, media keys and a lock button. It only offers what the computer allows.
 
 `arabic.js` holds the Arabic texts. The computer serves the page in the language of the app.
+
+<br>
+
+<p align="center">
+  <img src="../docs/media/footer.svg" alt="Duoview: your phone, now a second screen" width="100%">
+</p>
+
+<p align="center">
+  <a href="../README.md">Back to Duoview</a> ·
+  <a href="https://github.com/gl1tch496/duoview/issues">Report a problem</a> ·
+  <a href="../LICENSE">MIT License</a>
+</p>
