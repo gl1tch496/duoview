@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local environment
+.env*
+*.log
+.DS_Store
+Thumbs.db
+
+# Rust and Tauri output is ignored in src-tauri/.gitignore

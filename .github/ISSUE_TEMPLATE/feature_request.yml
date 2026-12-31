@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest an idea
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to do?
+      description: Describe the need before the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could Duoview help?
+  - type: checkboxes
+    id: phones
+    attributes:
+      label: Which phones does this concern?
+      options:
+        - label: iPhone
+        - label: Android

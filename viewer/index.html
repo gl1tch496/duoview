@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-visual"
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Duoview</title>
+    <link rel="stylesheet" href="/viewer.css" />
+    <script src="/arabic.js" defer></script>
+    <script src="/viewer.js" defer></script>
+    <script src="/controls.js" defer></script>
+  </head>
+  <body>
+    <video id="screen" autoplay muted playsinline disablepictureinpicture></video>
+    <main id="panel" role="status">
+      <h1 id="title">Connecting</h1>
+      <p id="text">Finding your computer.</p>
+      <button id="retry" type="button" hidden>Try again</button>
+    </main>
+    <div id="corner">
+      <button
+        id="open-controls"
+        type="button"
+        aria-expanded="false"
+        aria-controls="controls"
+        hidden
+      >
+        Control
+      </button>
+      <button
+        id="open"
+        type="button"
+        aria-haspopup="dialog"
+        aria-controls="menu"
+        hidden
+      >
+        Menu
+      </button>
+    </div>
+    <section id="controls" aria-label="Control the computer" hidden>
+      <div class="row">
+        <button type="button" data-tab="keyboard">Keyboard</button>
+        <button type="button" data-tab="shortcuts">Shortcuts</button>
+        <button type="button" data-tab="media">Media</button>
+        <button id="pad" type="button" aria-pressed="false">Trackpad</button>
+        <button id="close-controls" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="keyboard" hidden>
+        <textarea
+          id="typing"
+          rows="1"
+          dir="auto"
+          placeholder="Type here to type on the computer"
+          aria-label="Type on the computer"
+          autocapitalize="off"
+          autocomplete="off"
+          spellcheck="false"
+          enterkeyhint="enter"
+        ></textarea>
+        <!-- Keys stay in the order of a real keyboard in every language. -->
+        <div class="row" dir="ltr">
+          <button type="button" data-hold="ctrl" aria-pressed="false">Ctrl</button>
+          <button type="button" data-hold="alt" aria-pressed="false">Alt</button>
+          <button type="button" data-hold="shift" aria-pressed="false">Shift</button>
+          <button type="button" data-hold="win" aria-pressed="false">Win</button>
+        </div>
+        <div id="keys" class="row" dir="ltr"></div>
+      </div>
+      <div id="shortcuts" hidden>
+        <div id="shortcut-keys" class="grid"></div>
+      </div>
+      <div id="media" hidden>
+        <div id="media-keys" class="grid" dir="ltr"></div>
+        <button id="lock" type="button">Lock the computer</button>
+      </div>
+    </section>
+    <dialog id="menu" aria-label="Menu">
+      <button id="fullscreen" type="button" hidden>Full screen</button>
+      <button id="fill" type="button" aria-pressed="false">
+        Fill, cut edges
+      </button>
+      <fieldset id="screens" hidden>
+        <legend>Show another screen</legend>
+      </fieldset>
+      <button id="disconnect" type="button">Disconnect</button>
+      <button id="close" type="button">Close</button>
+    </dialog>
+    <noscript>Turn on JavaScript to use Duoview.</noscript>
+  </body>
+</html>

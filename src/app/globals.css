@@ -1,0 +1,323 @@
+@import "tailwindcss";
+
+/* Every design value lives here. Components only use the names. */
+@theme static {
+  --color-*: initial;
+
+  --color-canvas-top: #1e1e1e;
+  --color-canvas-bottom: #000000;
+  --color-surface: #141414;
+  --color-raised: #1c1c1c;
+  --color-line: #2e2e2e;
+  --color-line-strong: #4a4a4a;
+  --color-text: #f7f7f8;
+  --color-muted: #a1a1aa;
+
+  --color-periwinkle: #cbdbff;
+  /* The hues of the logo, stronger, as in the background pictures. */
+  --color-blue: #7f9ff5;
+  --color-lavender: #a48ff0;
+  --color-pink: #ee83c2;
+  --color-coral: #f79184;
+  --color-gold: #f0cc8c;
+  /* The same hues, dark enough for a camera to read on a light background. */
+  --color-ink-blue: #2746b8;
+  --color-ink-violet: #5f35b5;
+  --color-ink-pink: #a3226f;
+  --color-ink-coral: #ab2f2c;
+  --color-on-mesh: #0a0a0a;
+  --color-focus: var(--color-periwinkle);
+
+  --radius-control: 0.875rem;
+  --radius-card: 1.25rem;
+  --radius-panel: 1.75rem;
+
+  /* Readex comes first, because the fallback of Figtree has Arabic letters too. */
+  --font-sans: var(--font-readex), var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out: var(--motion-ease-out);
+  --default-transition-duration: var(--motion-hover);
+  --default-transition-timing-function: var(--motion-ease-out);
+}
+
+:root {
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+
+  --sidebar-expanded: 240px;
+  --sidebar-collapsed: 72px;
+  --sidebar-width: var(--sidebar-expanded);
+  --sidebar-label-opacity: 1;
+  --page-shift: 0px;
+  /* Which way the page lies from the sidebar. */
+  --toward-page: 1;
+
+  /* The colors run into each other in upright bands, like the background. */
+  --mesh: linear-gradient(
+    100deg in oklab,
+    var(--color-blue),
+    var(--color-lavender) 28%,
+    var(--color-pink) 55%,
+    var(--color-coral) 78%,
+    var(--color-gold)
+  );
+  /* The same colors in another order, to melt into. */
+  --mesh-turned: linear-gradient(
+    100deg in oklab,
+    var(--color-pink),
+    var(--color-coral) 25%,
+    var(--color-gold) 48%,
+    var(--color-lavender) 78%,
+    var(--color-blue)
+  );
+
+  /* Streaks of light, dark on one side, where the page titles are. */
+  --streaks-1: url("/streaks-1.webp");
+  --streaks-2: url("/streaks-2.webp");
+  --streaks-3: url("/streaks-3.webp");
+}
+
+/* Arabic reads from right to left, so the window is turned around. */
+:root[dir="rtl"] {
+  --toward-page: -1;
+}
+
+/* Spacing would pull joined letters apart. */
+:root[lang="ar"] {
+  --tracking-tight: 0;
+}
+
+/* Hides the English page until React has put in the Arabic texts. */
+:root[lang="ar"]:not([data-ready]) body > * {
+  visibility: hidden;
+}
+
+/* The attribute is set before the first paint, see hooks/use-sidebar.ts. */
+:root[data-sidebar="collapsed"] {
+  --sidebar-width: var(--sidebar-collapsed);
+  --sidebar-label-opacity: 0;
+  /* Half of the freed space, which keeps the page centered. */
+  --page-shift: calc(
+    (var(--sidebar-collapsed) - var(--sidebar-expanded)) / 2 *
+      var(--toward-page)
+  );
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    overflow: hidden;
+    background: var(--color-canvas-bottom);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* The brand colors behind buttons and chosen things. */
+@utility mesh {
+  background: var(--mesh);
+  color: var(--color-on-mesh);
+}
+
+/* On hover the colors melt into another order. */
+@utility mesh-melt {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--mesh-turned);
+    opacity: 0;
+    transition: opacity var(--motion-melt) var(--motion-ease-in-out);
+  }
+
+  &:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Only the sidebar box changes width. It is out of the page's flow. */
+@utility sidebar-frame {
+  width: var(--sidebar-width);
+  contain: layout paint;
+  transition: width var(--motion-sidebar);
+}
+
+/* The same streaks under a dark tint, which keeps the labels readable. */
+@utility sidebar-streaks {
+  width: var(--sidebar-expanded);
+
+  & > * {
+    background-position: 42% center;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgb(from var(--color-surface) r g b / 0.6) 40%,
+      rgb(from var(--color-surface) r g b / 0.25) 70%,
+      rgb(from var(--color-surface) r g b / 0.4) 85%,
+      rgb(from var(--color-surface) r g b / 0.75)
+    );
+  }
+}
+
+/* A wide, low frame shows the lower part, where all the colors are. */
+@utility banner-streaks {
+  & > * {
+    background-position: center 88%;
+  }
+}
+
+@utility sidebar-label {
+  opacity: var(--sidebar-label-opacity);
+  white-space: nowrap;
+  transition: opacity var(--motion-hover) var(--motion-ease-out);
+}
+
+/*
+ * The page always leaves room for the open sidebar and slides with a transform,
+ * so its content never reflows while the sidebar moves.
+ */
+@utility page-frame {
+  padding-inline-start: var(--sidebar-expanded);
+
+  & > * {
+    transform: translateX(var(--page-shift));
+    transition: transform var(--motion-sidebar);
+  }
+}
+
+/*
+ * One picture of the background. It is taller than its frame, so it can drift. Only
+ * opacity and transform change, which the graphics card does without redrawing.
+ * hooks/use-streaks.ts moves the animations, so they are paused here.
+ */
+@utility streaks {
+  position: absolute;
+  inset: -6% 0;
+  background-position: center;
+  background-size: cover;
+}
+
+@utility streaks-second {
+  opacity: 0;
+  animation: streaks-second var(--motion-morph) var(--motion-ease-in-out)
+    infinite paused;
+}
+
+@utility streaks-third {
+  opacity: 0;
+  animation: streaks-third var(--motion-morph) var(--motion-ease-in-out)
+    infinite paused;
+}
+
+/*
+ * Each picture rests, then melts into the next. The second leaves unseen, while the
+ * third covers it.
+ */
+@keyframes streaks-second {
+  0%,
+  12% {
+    opacity: 0;
+    transform: translateY(5%);
+  }
+  33%,
+  45% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  66% {
+    opacity: 1;
+    transform: translateY(-5%);
+  }
+  67%,
+  100% {
+    opacity: 0;
+    transform: translateY(-5%);
+  }
+}
+
+@keyframes streaks-third {
+  0%,
+  45% {
+    opacity: 0;
+    transform: translateY(-5%);
+  }
+  66%,
+  78% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(5%);
+  }
+}
+
+/* The colors come up softly when the app opens. */
+@utility streaks-frame {
+  animation: appear var(--motion-appear) var(--motion-ease-in-out) backwards;
+  /* Keeps the dark side under the page titles. */
+  transform: scaleX(var(--toward-page));
+}
+
+/* The page follows the sidebar, so the colors seem to flow across the window. */
+@utility streaks-late {
+  animation-delay: var(--motion-flow);
+
+  & > * {
+    animation-delay: var(--motion-flow);
+  }
+}
+
+/* The code opens from the middle, like light through a gap. */
+@utility qr-appear {
+  animation: qr-appear var(--motion-open) var(--motion-ease-out) backwards;
+}
+
+@keyframes qr-appear {
+  from {
+    opacity: 0;
+    clip-path: inset(0 50% round var(--radius-panel));
+  }
+  to {
+    clip-path: inset(0 round var(--radius-panel));
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

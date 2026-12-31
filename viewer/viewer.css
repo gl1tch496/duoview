@@ -1,0 +1,287 @@
+/* The same values as src/app/globals.css, which this page cannot load. */
+:root {
+  color-scheme: dark;
+  --canvas-top: #1e1e1e;
+  --canvas-bottom: #000000;
+  --surface: #141414;
+  --raised: #1c1c1c;
+  --line-strong: #4a4a4a;
+  --text: #f7f7f8;
+  --muted: #a1a1aa;
+  --periwinkle: #cbdbff;
+  --on-mesh: #0a0a0a;
+  --mesh: linear-gradient(
+    100deg,
+    #7f9ff5,
+    #a48ff0 28%,
+    #ee83c2 55%,
+    #f79184 78%,
+    #f0cc8c
+  );
+  /* Set in controls.js. */
+  --keyboard: 0px;
+  --controls: 0px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: linear-gradient(var(--canvas-top), var(--canvas-bottom)) fixed;
+  color: var(--text);
+  font: 1rem/1.5 system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+#screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: calc(100% - var(--keyboard) - var(--controls));
+  object-fit: contain;
+  /* Touches belong to the computer, not to the browser. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+body.live {
+  background: var(--canvas-bottom);
+}
+
+#panel {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 2rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Spacing pulls joined Arabic letters apart. */
+:root[lang="ar"] h1 {
+  letter-spacing: 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+p {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--muted);
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.875rem;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--periwinkle);
+  outline-offset: 2px;
+}
+
+#retry {
+  margin-top: 1rem;
+}
+
+/* It fades when it is not in use, because it covers part of the picture. */
+#corner {
+  position: fixed;
+  inset-inline-end: max(
+    0.75rem,
+    env(safe-area-inset-left),
+    env(safe-area-inset-right)
+  );
+  bottom: calc(
+    max(0.75rem, env(safe-area-inset-bottom)) + var(--keyboard) +
+      var(--controls)
+  );
+  display: flex;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+#corner button {
+  pointer-events: auto;
+  opacity: 0.55;
+}
+
+#corner button:active,
+#corner button:focus-visible {
+  opacity: 1;
+}
+
+/* The control panel sits below the picture and above the phone's keyboard. */
+#controls {
+  position: fixed;
+  right: 0;
+  bottom: var(--keyboard);
+  left: 0;
+  display: grid;
+  gap: 0.5rem;
+  max-height: 55%;
+  padding: 0.625rem max(0.75rem, env(safe-area-inset-right))
+    max(0.625rem, env(safe-area-inset-bottom))
+    max(0.75rem, env(safe-area-inset-left));
+  overflow-y: auto;
+  border-top: 1px solid var(--line-strong);
+  background: var(--surface);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#controls > div:not(.row) {
+  display: grid;
+  gap: 0.5rem;
+}
+
+#controls button {
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  touch-action: manipulation;
+}
+
+#controls button:active {
+  background: var(--line-strong);
+}
+
+#controls button[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--mesh);
+  color: var(--on-mesh);
+}
+
+/* Slides sideways when it does not fit, so the panel stays low. */
+.row {
+  display: flex;
+  gap: 0.375rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.row button {
+  flex: 1 0 auto;
+}
+
+/* Stays in reach when the row slides. */
+#close-controls {
+  position: sticky;
+  inset-inline-end: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 0.375rem;
+}
+
+#typing {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.875rem;
+  resize: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.875rem;
+  background: var(--raised);
+  color: var(--text);
+  /* Smaller text makes an iPhone zoom in. */
+  font: 1rem/1.4 system-ui, sans-serif;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* An empty field has no text to take its direction from. */
+:root[dir="rtl"] #typing:placeholder-shown {
+  direction: rtl;
+}
+
+#typing:focus-visible {
+  outline: 2px solid var(--periwinkle);
+  outline-offset: 1px;
+}
+
+#menu {
+  width: min(22rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 0.75rem;
+  overflow-y: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 1.75rem;
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Two columns, so that it fits a phone held sideways. */
+#menu[open],
+#screens {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+#menu::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+#menu button {
+  padding: 0.25rem 0.75rem;
+}
+
+/* Fills the row when Full screen is not offered. */
+#fullscreen[hidden] + button {
+  grid-column: 1 / -1;
+}
+
+#menu button[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--mesh);
+  color: var(--on-mesh);
+}
+
+#screens {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0;
+  padding: 0.25rem 0;
+  border: 0;
+}
+
+#screens legend {
+  padding: 0 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+#screen.fill {
+  object-fit: cover;
+}

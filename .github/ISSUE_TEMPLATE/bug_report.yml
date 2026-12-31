@@ -1,0 +1,60 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Duoview is in early development. Please report security problems privately, as SECURITY.md explains.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Duoview
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Duoview version
+      description: Shown in Settings.
+    validations:
+      required: true
+  - type: input
+    id: desktop-os
+    attributes:
+      label: Desktop OS and version
+      placeholder: Windows 11 24H2
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU
+      placeholder: NVIDIA GeForce RTX 3060, driver 566.14
+    validations:
+      required: true
+  - type: input
+    id: phone-model
+    attributes:
+      label: Phone model
+      description: Write "none" if no phone was involved.
+      placeholder: iPhone 15 or Pixel 8
+    validations:
+      required: true
+  - type: input
+    id: phone-os
+    attributes:
+      label: Phone OS version
+      description: Write "none" if no phone was involved.
+      placeholder: iOS 18.2 or Android 15
+    validations:
+      required: true
